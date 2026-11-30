@@ -81,6 +81,15 @@ function checkCollisions(){
   if (kitchen[y + 1][x] === 1){
     console.log('wall');
   }
+  if (kitchen[y -1][x] === 1){
+    console.log('wall');
+  }
+  if (kitchen[y][x + 1] === 1){
+    console.log('wall');
+  }
+  if (kitchen[y][x-1] === 1){
+    console.log('wall');
+  }
 
   // inWall = collideRectCircle(x*squareSize, y*squareSize, squareSize, squareSize, chef.x, chef.y, chef.size);
 }
