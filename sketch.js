@@ -6,13 +6,13 @@
 // - describe what you did to take this project "above and beyond"
 
 let kitchen = 
-[[1,1,1,1,1,1,1],
+[[1,1,1,5,1,1,1],
 [1,0,0,0,0,0,1],
 [1,0,0,0,0,0,1],
+[2,0,0,0,0,0,4],
 [1,0,0,0,0,0,1],
 [1,0,0,0,0,0,1],
-[1,0,0,0,0,0,1],
-[1,1,1,1,1,1,1]];
+[1,1,1,3,1,1,1]];
 
 const TILE_DIMENSIONS = kitchen.length;
 
@@ -25,6 +25,8 @@ let chef = {
 let squareSize;
 let inWall;
 let chefColor = 'red';
+let whatText = "test";
+let whatTile;
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   squareSize = min(width,height)/TILE_DIMENSIONS;
@@ -32,6 +34,8 @@ async function setup() {
 
 function draw() {
   background(220);
+  textSize(30);
+  text(whatText, width/2, height/2);
   displayKitchen();
   displayChef();
   checkCollisions();
@@ -42,11 +46,23 @@ function displayKitchen(){
   for (let y = 0; y < kitchen.length; y++){
     for (let x = 0; x < kitchen[y].length; x++){
       if (kitchen[y][x] === 1){
-        fill('pink');
+        fill('grey');
       }
       if (kitchen[y][x] === 0){
         fill('white');
-      }           
+      }
+      if (kitchen[y][x] === 2){
+        fill('yellow');
+      }
+      if (kitchen[y][x] === 3){
+        fill('brown');
+      }
+      if (kitchen[y][x] === 4){
+        fill('blue');
+      }
+      if (kitchen[y][x] === 5){
+        fill('black');
+      }                 
       square(x*squareSize,y*squareSize,squareSize);
     }
   }
@@ -80,20 +96,28 @@ function checkCollisions(){
   let y = Math.floor(chef.y/squareSize);
   
 
-  if (kitchen[y + 1] > kitchen.length){//Down
-    chef.y =y;
-    chefColor = 'blue';
+  if (kitchen[y][x] === 2){//Fries
+    console.log('fries');
+    whatTile = 'fries';
   }
-  if (kitchen[y -1][x] === 1){//Up
-    chefColor = 'green';
-
+  if (kitchen[y][x] === 3){//cutting
+    console.log('cutting');
+    whatTile = 'cutting';
   }
-  if (kitchen[y][x + 1] === 1){//Right
-    chefColor = 'brown';
+  if (kitchen[y][x] === 4){
+    console.log('sink');
+    whatTile = 'sink';
   }
-  if (kitchen[y][x-1] === 1){//Left
-    chefColor = 'purple';
-  }
-
+  if (kitchen[y][x] === 5){
+    console.log('grill');
+    whatTile = 'grill';
+  }    
   // inWall = collideRectCircle(x*squareSize, y*squareSize, squareSize, squareSize, chef.x, chef.y, chef.size);
+}
+
+function keyPressed(){
+  if (key === "f" && whatTile === 'fries'){
+    whatText = 'fries';
+  }
+
 }
