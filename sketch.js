@@ -24,6 +24,7 @@ let chef = {
 };
 let squareSize;
 let inWall;
+let chefColor = 'red';
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   squareSize = min(width,height)/TILE_DIMENSIONS;
@@ -55,7 +56,7 @@ function displayChef(){
   if (inWall){
     fill('blue');
   }
-  fill('red');
+  fill(chefColor);
   circle(chef.x,chef.y,chef.size);
 }
 
@@ -77,18 +78,21 @@ function moveChef(){
 function checkCollisions(){
   let x = Math.floor(chef.x/squareSize);
   let y = Math.floor(chef.y/squareSize);
+  
 
-  if (kitchen[y + 1][x] === 1){
-    console.log('wall');
+  if (kitchen[y + 1] > kitchen.length){//Down
+    chef.y =y;
+    chefColor = 'blue';
   }
-  if (kitchen[y -1][x] === 1){
-    console.log('wall');
+  if (kitchen[y -1][x] === 1){//Up
+    chefColor = 'green';
+
   }
-  if (kitchen[y][x + 1] === 1){
-    console.log('wall');
+  if (kitchen[y][x + 1] === 1){//Right
+    chefColor = 'brown';
   }
-  if (kitchen[y][x-1] === 1){
-    console.log('wall');
+  if (kitchen[y][x-1] === 1){//Left
+    chefColor = 'purple';
   }
 
   // inWall = collideRectCircle(x*squareSize, y*squareSize, squareSize, squareSize, chef.x, chef.y, chef.size);
