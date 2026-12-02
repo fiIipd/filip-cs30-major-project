@@ -6,24 +6,25 @@
 // - describe what you did to take this project "above and beyond"
 
 let kitchen = 
-[[1,1,1,5,1,1,1],
-[1,0,0,0,0,0,1],
-[1,0,0,0,0,0,1],
-[2,0,0,0,0,0,4],
-[1,0,0,0,0,0,1],
-[1,0,0,0,0,0,1],
-[1,1,1,3,1,1,1]];
+[[1,1,1,1,1,1,1,5,1,1,1,1,1,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[2,0,0,0,0,0,0,0,0,0,0,0,0,4],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,0,0,0,0,0,0,0,0,0,0,0,0,1],
+[1,1,1,1,1,1,1,3,1,1,1,1,1,1]];
 
 const TILE_DIMENSIONS = kitchen.length;
 
+let inHand = [];
 let chef = {
   x: 400,
   y: 400,
   size: 50,
-  speed: 5,
+  speed: 7,
 };
 let squareSize;
-let inWall;
+let inWall; 
 let chefColor = 'red';
 let whatText = "test";
 let whatTile;
@@ -35,10 +36,12 @@ async function setup() {
 function draw() {
   background(220);
   textSize(30);
-  text(whatText, width/2, height/2);
   displayKitchen();
+  text(whatText, width/2, height/2);
+  textSize(20);
+  text(inHand, width/1.5, height/2);
   displayChef();
-  checkCollisions();
+  checkCollisions();  
   moveChef();
 }
 
@@ -58,7 +61,7 @@ function displayKitchen(){
         fill('brown');
       }
       if (kitchen[y][x] === 4){
-        fill('blue');
+        fill('green');
       }
       if (kitchen[y][x] === 5){
         fill('black');
@@ -97,16 +100,16 @@ function checkCollisions(){
   
 
   if (kitchen[y][x] === 2){//Fries
-    console.log('fries');
-    whatTile = 'fries';
+    console.log('fryer');
+    whatTile = 'fryer';
   }
   if (kitchen[y][x] === 3){//cutting
     console.log('cutting');
     whatTile = 'cutting';
   }
   if (kitchen[y][x] === 4){
-    console.log('sink');
-    whatTile = 'sink';
+    console.log('ingredients');
+    whatTile = 'ingredients';
   }
   if (kitchen[y][x] === 5){
     console.log('grill');
@@ -116,8 +119,19 @@ function checkCollisions(){
 }
 
 function keyPressed(){
-  if (key === "f" && whatTile === 'fries'){
-    whatText = 'fries';
+  if (key === "f" && whatTile === 'fryer'){
+    whatText = 'fryer';
   }
-
+  if (key === "c" && whatTile === 'cutting'){
+    whatText = 'cutting';
+  }
+  if (whatTile === 'ingredients'){
+    if (key === "p"){
+      whatText = 'potato';
+      inHand.push(whatText);
+    }
+  }
+  if (key === "g" && whatTile === 'grill'){
+    whatText = 'grill';
+  }
 }
