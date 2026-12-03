@@ -28,6 +28,7 @@ let inWall;
 let chefColor = 'red';
 let whatText = "test";
 let whatTile;
+let whatItem;
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   squareSize = min(width,height)/TILE_DIMENSIONS;
@@ -121,17 +122,27 @@ function checkCollisions(){
 function keyPressed(){
   if (key === "f" && whatTile === 'fryer'){
     whatText = 'fryer';
+    deepFry();
   }
   if (key === "c" && whatTile === 'cutting'){
     whatText = 'cutting';
   }
   if (whatTile === 'ingredients'){
     if (key === "p"){
-      whatText = 'potato';
-      inHand.push(whatText);
+      whatItem = 'potato';
+      inHand.push(whatItem);
     }
   }
   if (key === "g" && whatTile === 'grill'){
     whatText = 'grill';
   }
 }
+
+function deepFry(){
+  if (inHand[0] === 'potato' && whatTile === "fryer"){
+    inHand.pop();
+    whatItem = 'fries';
+    inHand.push(whatItem);
+  }
+}
+
