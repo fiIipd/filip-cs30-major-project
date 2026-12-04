@@ -126,23 +126,45 @@ function keyPressed(){
   }
   if (key === "c" && whatTile === 'cutting'){
     whatText = 'cutting';
+    cutting();
   }
   if (whatTile === 'ingredients'){
     if (key === "p"){
       whatItem = 'potato';
       inHand.push(whatItem);
     }
+    if (key === "m"){
+      whatItem = 'meat';
+      inHand.push(whatItem);
+    }
   }
   if (key === "g" && whatTile === 'grill'){
     whatText = 'grill';
+    grillBurger();
   }
 }
 
+function cutting(){
+  if (whatTile === 'cutting'){
+    if (inHand[0] === 'potato'){
+      inHand.pop();
+      whatItem = 'wedges';
+      inHand.push(whatItem);
+    }
+  }
+}
 function deepFry(){
-  if (inHand[0] === 'potato' && whatTile === "fryer"){
+  if (inHand[0] === 'wedges' && whatTile === "fryer"){
     inHand.pop();
     whatItem = 'fries';
     inHand.push(whatItem);
   }
 }
 
+function grillBurger(){
+  if (inHand[0] === 'meat' && whatTile === 'grill'){
+    inHand.pop();
+    whatItem = 'patty';
+    inHand.push(whatItem);
+  }
+}
