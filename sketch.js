@@ -5,8 +5,18 @@
 // Extra for Experts:
 // - describe what you did to take this project "above and beyond"
 
+const FRYER = 'fryer';
+const INGREDIENTS = 'ingredients';
+const CUTTING = 'cutting';
+const GRILL = 'grill';
+const POTATO = 'potato';
+const BUN = 'bun';
+const MEAT = 'meat';
+const FRIES = 'fries';
+const PATTY = 'patty';
+const WEDGES = 'wedges';
 let kitchen = 
-[[1,1,1,1,1,1,1,5,1,1,1,1,1,1],
+[[1,1,1,1,6,1,1,5,1,1,1,1,1,1],
 [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
 [1,0,0,0,0,0,0,0,0,0,0,0,0,1],
 [2,0,0,0,0,0,0,0,0,0,0,0,0,4],
@@ -29,6 +39,7 @@ let chefColor = 'red';
 let whatText = "test";
 let whatTile;
 let whatItem;
+let i = 0;
 async function setup() {
   createCanvas(windowWidth, windowHeight);
   squareSize = min(width,height)/TILE_DIMENSIONS;
@@ -66,7 +77,10 @@ function displayKitchen(){
       }
       if (kitchen[y][x] === 5){
         fill('black');
-      }                 
+      }
+      if (kitchen[y][x] === 6){
+        fill('orange');
+      }                    
       square(x*squareSize,y*squareSize,squareSize);
     }
   }
@@ -100,71 +114,89 @@ function checkCollisions(){
   let y = Math.floor(chef.y/squareSize);
   
 
+  if (kitchen[y][x] === 0){
+    whatTile = 'floor';
+  }
   if (kitchen[y][x] === 2){//Fries
-    console.log('fryer');
-    whatTile = 'fryer';
+    whatTile = FRYER;
   }
   if (kitchen[y][x] === 3){//cutting
-    console.log('cutting');
-    whatTile = 'cutting';
+    whatTile = CUTTING;
   }
   if (kitchen[y][x] === 4){
-    console.log('ingredients');
-    whatTile = 'ingredients';
+    whatTile = INGREDIENTS;
   }
   if (kitchen[y][x] === 5){
-    console.log('grill');
-    whatTile = 'grill';
-  }    
+    whatTile = GRILL;
+  }
+  if (kitchen[y][x] === 6){
+    whatTile = 'assemble';
+  }     
   // inWall = collideRectCircle(x*squareSize, y*squareSize, squareSize, squareSize, chef.x, chef.y, chef.size);
 }
 
 function keyPressed(){
-  if (key === "f" && whatTile === 'fryer'){
-    whatText = 'fryer';
+  if (key === "f" && whatTile === FRYER){
+    whatText = FRYER;
     deepFry();
   }
-  if (key === "c" && whatTile === 'cutting'){
-    whatText = 'cutting';
+  if (key === "b" && whatTile === 'assemble'){
+    whatText = 'assemble';
+  }
+  if (key === "c" && whatTile === CUTTING){
+    whatText = CUTTING;
     cutting();
   }
-  if (whatTile === 'ingredients'){
+  if (whatTile === INGREDIENTS){
     if (key === "p"){
-      whatItem = 'potato';
+      whatItem = POTATO;
       inHand.push(whatItem);
+      if (inHand.length > 1){
+        i++;
+      }
     }
     if (key === "m"){
-      whatItem = 'meat';
+      whatItem = MEAT;
       inHand.push(whatItem);
+      if (inHand.length > 1){
+        i++;
+      }
+    }
+    if (key === 'b'){
+      whatItem = BUN;
+      inHand.push(whatItem);
+      if (inHand.length > 1){
+        i++;
+      }
     }
   }
-  if (key === "g" && whatTile === 'grill'){
-    whatText = 'grill';
+  if (key === "g" && whatTile === GRILL){
+    whatText = GRILL;
     grillBurger();
   }
 }
 
 function cutting(){
-  if (whatTile === 'cutting'){
-    if (inHand[0] === 'potato'){
+  if (whatTile === CUTTING){
+    if (inHand[i] === POTATO){
       inHand.pop();
-      whatItem = 'wedges';
+      whatItem = WEDGES;
       inHand.push(whatItem);
     }
   }
 }
 function deepFry(){
-  if (inHand[0] === 'wedges' && whatTile === "fryer"){
+  if (inHand[i] === WEDGES && whatTile === FRYER){
     inHand.pop();
-    whatItem = 'fries';
+    whatItem = FRIES;
     inHand.push(whatItem);
   }
 }
 
 function grillBurger(){
-  if (inHand[0] === 'meat' && whatTile === 'grill'){
+  if (inHand[i] === MEAT && whatTile === GRILL){
     inHand.pop();
-    whatItem = 'patty';
+    whatItem = PATTY;
     inHand.push(whatItem);
   }
 }
